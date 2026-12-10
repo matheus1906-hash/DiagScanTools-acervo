@@ -1,0 +1,60 @@
+name: Acervo
+
+# Copia os documentos do Drive para a release "acervo" deste repositório.
+# Incremental: pode rodar quantas vezes quiser; só baixa o que ainda falta.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Máximo de arquivos novos nesta execução (0 = todos)'
+        default: '0'
+  schedule:
+    - cron: '17 6 * * *'   # todo dia: tenta de novo os que a cota do Drive bloqueou (rápido quando não falta nada)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acervo
+  cancel-in-progress: false
+
+env:
+  APP_REPO: matheus1906-hash/DiagScanTools
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Liberar espaço em disco
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+      - name: Trazer pacotes já copiados no repositório do app (só na primeira vez)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view acervo --json assets -q '.assets[].name' 2>/dev/null | grep -qx manifest.json; then
+            echo "Acervo já existe aqui."; exit 0
+          fi
+          src="https://github.com/$APP_REPO/releases/download/acervo"
+          if ! curl -fsSL -o "$RUNNER_TEMP/manifest.json" "$src/manifest.json"; then
+            echo "Nada para trazer."; exit 0
+          fi
+          gh release view acervo >/dev/null 2>&1 || gh release create acervo --title "Acervo de documentos" \
+            --notes 'Pacotes do acervo usados pelo app Diag Scan Tools. Gerado pelo workflow "Acervo".'
+          for p in $(python3 -c "import json,sys;print(' '.join(sorted(json.load(open(sys.argv[1]))['packs'])))" "$RUNNER_TEMP/manifest.json"); do
+            echo "trazendo $p"
+            curl -fsSL --retry 5 -o "$RUNNER_TEMP/$p" "$src/$p"
+            want=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['packs'][sys.argv[2]]['sha256'])" "$RUNNER_TEMP/manifest.json" "$p")
+            echo "$want  $RUNNER_TEMP/$p" | sha256sum -c -
+            gh release upload acervo "$RUNNER_TEMP/$p" --clobber
+            rm "$RUNNER_TEMP/$p"
+          done
+          gh release upload acervo "$RUNNER_TEMP/manifest.json" --clobber
+      - name: Baixar índice do app
+        run: curl -fsSL -o "$RUNNER_TEMP/catalog.json" "https://raw.githubusercontent.com/$APP_REPO/main/src/DiagScanTools/wwwroot/data/catalog.json"
+      - name: Copiar o que falta do Drive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/build_acervo.py --catalog "$RUNNER_TEMP/catalog.json" --work "$RUNNER_TEMP/acervo" --limit "${{ inputs.limit || '0' }}"
