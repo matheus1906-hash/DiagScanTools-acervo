@@ -11,7 +11,7 @@ on:
         description: 'Link da pasta no MEGA (com a chave depois do #). Vazio = usa o segredo MEGA_LINK.'
         required: false
   schedule:
-    - cron: '47 3 * * *'   # todo dia: continua de onde parou (cota do MEGA)
+    - cron: '47 */6 * * *'   # a cada 6 h: continua de onde parou (a cota do MEGA se renova em algumas horas)
 
 permissions:
   contents: write
