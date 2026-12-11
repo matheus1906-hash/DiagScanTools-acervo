@@ -145,7 +145,8 @@ def main():
         todo = todo[:a.limit]
     print(f'{len(man["files"])} já no acervo, {len(todo)} para copiar', flush=True)
 
-    num = max([int(k[7:10]) for k in man['packs']] or [0])
+    # Faixa 001–499: cópia do Drive. 500+ fica para tools/importar_pasta.py (importação de pastas locais).
+    num = max([int(k[7:10]) for k in man['packs'] if int(k[7:10]) < 500] or [0])
     pack_path, pack_f, pack_h, pack_n = None, None, None, 0
     pending = {}                        # arquivos do pacote atual (só entram no manifesto quando o pacote sobe)
     ok = fail = 0
