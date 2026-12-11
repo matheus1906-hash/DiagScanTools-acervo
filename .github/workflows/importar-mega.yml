@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: acervo-importacao
+  group: acervo
   cancel-in-progress: false
 
 env:
