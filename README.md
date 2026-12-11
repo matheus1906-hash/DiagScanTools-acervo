@@ -7,4 +7,6 @@ Ficam na release `acervo` deste repositório: `acervo-NNN.bin` (arquivos concate
 O workflow **Acervo** roda todo dia e copia do Drive de origem o que ainda falta. Manuais e esquemas pertencem
 aos respectivos fabricantes e autores.
 
+O workflow **Importar MEGA** traz pastas do MEGA (soltos e .zip) em etapas, conforme a cota de download.
+
 Este repositório precisa ser **público** para o app conseguir baixar os documentos.

@@ -1,0 +1,85 @@
+name: Importar MEGA
+
+# Baixa uma pasta pública do MEGA, abre os .zip e envia os documentos novos para a release "acervo"
+# (pacotes 500+, extra.json e importados.json). Incremental: cada execução pula o que já foi importado,
+# então a cota de download do MEGA vai sendo usada em etapas até a pasta inteira entrar.
+# O link fica no segredo MEGA_LINK do repositório (ou é passado ao rodar à mão).
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: 'Link da pasta no MEGA (com a chave depois do #). Vazio = usa o segredo MEGA_LINK.'
+        required: false
+  schedule:
+    - cron: '47 3 * * *'   # todo dia: continua de onde parou (cota do MEGA)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acervo-importacao
+  cancel-in-progress: false
+
+env:
+  APP_REPO: matheus1906-hash/DiagScanTools
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Link
+        id: link
+        env:
+          IN_LINK: ${{ inputs.link }}
+          SECRET_LINK: ${{ secrets.MEGA_LINK }}
+        run: |
+          L="${IN_LINK:-$SECRET_LINK}"
+          if [ -z "$L" ]; then echo "Sem link do MEGA configurado."; echo "ok=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::add-mask::$L"
+          printf '%s' "$L" > "$RUNNER_TEMP/link"
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+      - name: Liberar espaço em disco
+        if: steps.link.outputs.ok == '1'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true; df -h /
+      - name: Instalar megatools
+        if: steps.link.outputs.ok == '1'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq megatools && megadl --version | head -1
+      - name: Script de importação (do repositório do app)
+        if: steps.link.outputs.ok == '1'
+        run: curl -fsSL -o "$RUNNER_TEMP/importar_pasta.py" "https://raw.githubusercontent.com/$APP_REPO/main/tools/importar_pasta.py"
+      - name: Marcar o que já foi importado (o megadl pula arquivos que já existem)
+        if: steps.link.outputs.ok == '1'
+        run: |
+          DL="$RUNNER_TEMP/mega"; mkdir -p "$DL"
+          if megals --reload "$(cat "$RUNNER_TEMP/link")" > "$RUNNER_TEMP/lista.txt" 2>/dev/null; then
+            raiz=$(sed -n 's#^/\([^/]*\).*#\1#p' "$RUNNER_TEMP/lista.txt" | head -1)
+            echo "raiz: $raiz ($(wc -l < "$RUNNER_TEMP/lista.txt") itens)"
+            if curl -fsSL -o "$RUNNER_TEMP/importados.json" "https://github.com/${{ github.repository }}/releases/download/acervo/importados.json"; then
+              python3 -I -c "
+          import json, pathlib, sys
+          base = pathlib.Path(sys.argv[1]) / sys.argv[2]
+          for k in json.load(open(sys.argv[3])):
+              p = base / k; p.parent.mkdir(parents=True, exist_ok=True); p.touch()
+          " "$DL" "$raiz" "$RUNNER_TEMP/importados.json"
+              echo "marcados: $(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$RUNNER_TEMP/importados.json")"
+            fi
+          fi
+      - name: Baixar do MEGA (até a cota acabar)
+        if: steps.link.outputs.ok == '1'
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/mega"
+          megadl --no-progress --path . "$(cat "$RUNNER_TEMP/link")" 2>&1 | grep -v "already exists" | tail -40
+          echo "baixado: $(du -sh . | cut -f1)"; df -h /
+      - name: Enviar para o acervo
+        if: steps.link.outputs.ok == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DL="$RUNNER_TEMP/mega"
+          n=$(find "$DL" -mindepth 1 -maxdepth 1 | wc -l)
+          base="$DL"; [ "$n" = 1 ] && [ -d "$(find "$DL" -mindepth 1 -maxdepth 1)" ] && base="$(find "$DL" -mindepth 1 -maxdepth 1)"
+          echo "pasta: $base"
+          python3 -I "$RUNNER_TEMP/importar_pasta.py" "$base" --na-release --repo "${{ github.repository }}" --raiz "DiagScanTools BASE"
+          tail -n +3 importacao-relatorio.txt | cut -f1 | sort | uniq -c | sort -rn | head -20 || true
