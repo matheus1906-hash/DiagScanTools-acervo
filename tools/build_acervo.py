@@ -183,7 +183,7 @@ def sniff(path):
         return '.pdf'
     if head.startswith(b'\xd0\xcf\x11\xe0'):        # Office antigo: descobre qual pelo nome do fluxo interno
         data = pathlib.Path(path).read_bytes()[:2_000_000]
-        for marca, e in (('WordDocument', '.doc'), ('PowerPoint Document', '.ppt'), ('Workbook', '.xls'), ('Book', '.xls')):
+        for marca, e in (('PowerPoint Document', '.ppt'), ('Workbook', '.xls'), ('WordDocument', '.doc'), ('Book', '.xls')):
             if marca.encode('utf-16-le') in data:
                 return e
         return '.doc'
