@@ -1,0 +1,9 @@
+ok ibama-cartilha-arla32 21233 bytes de texto
+ok cetesb-l9025-arla32 0 bytes de texto
+ok conama-490-2018-p8 34559 bytes de texto
+ok conama-403-2008-p7 6072 bytes de texto
+ok anp-968-2024-diesel 11431 bytes de texto
+ok icct-p7-briefing 65193 bytes de texto
+ok icct-p8-update 32340 bytes de texto
+ok scania-can-interface 198090 bytes de texto
+ok dieselnet-br-hd 6151 bytes de texto

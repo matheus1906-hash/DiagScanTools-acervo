@@ -1,0 +1,1428 @@
+Resolu��o ANP n� 968 DE 30/04/2024
+
+ NORMAS BRASIL
+
+ INICIAL
+
+ BUSCAR
+
+ NORMAS
+
+ SEU PORTAL DE NORMAS E LEGISLA��O BRASILEIRA
+
+ Resolu��o ANP n� 968 DE 30/04/2024
+
+ Norma Federal - Publicado no DO em 14 jun 2024 
+
+ Republica��o Parcial - Estabelece as especifica��es dos �leos diesel destinados a ve�culos ou equipamentos dotados de motores do ciclo Diesel e as obriga��es quanto ao controle da qualidade a serem atendidas pelos agentes econ�micos que comercializam o produto em territ�rio nacional.
+
+ (Publicada no DOU de 2-5-2024, Se��o 1, P�gs. 82 a 85)
+
+ ANEXO
+
+ (a que se referem o � 1� do art. 1�, os incisos I, IV e V do caput e o � 2� do art. 2�, os arts. 4�, 5�, 6� e 8�, o � 1� do art. 15, os �� 1� e 2� do art. 16, os arts. 17, 18, 19 e 20 e o inciso I e o � 1� do art. 37 da Resolu��o ANP n� 968, de 30 de abril de 2024).
+
+ Especifica��es do �leo diesel de destinados a ve�culos ou equipamentos dotados de motores do ciclo Diesel.
+
+ Tabela 1 - Especifica��es dos �leos diesel A, C e B.
+
+ CARACTER�STICA
+
+ | 
+
+ UNIDADE
+
+ | 
+
+ LIMITE
+
+ | 
+
+ M�TODO (1)
+
+ | 
+
+ | 
+
+ � | 
+
+ � | 
+
+ � | 
+
+ ABNT NBR
+
+ | 
+
+ ASTM/EN
+
+ | 
+
+ | 
+
+ � | 
+
+ � | 
+
+ A e C (2)
+
+ | 
+
+ B
+
+ | 
+
+ � | 
+
+ � | 
+
+ | 
+
+ � | 
+
+ � | 
+
+ S10
+
+ | 
+
+ S500
+
+ | 
+
+ S10
+
+ | 
+
+ S500
+
+ | 
+
+ � | 
+
+ � | 
+
+ | 
+
+ Aspecto
+
+ | 
+
+ | 
+
+ Homog�neo, l�mpido e isento de material particulado
+
+ | 
+
+ 14954
+
+ | 
+
+ D4176
+
+ | 
+
+ | 
+
+ Cor
+
+ | 
+
+ | 
+
+ (3)
+
+ | 
+
+ (3)(4)
+
+ | 
+
+ (3)
+
+ | 
+
+ Vermelho
+
+ | 
+
+ 14954
+
+ | 
+
+ | 
+
+ | 
+
+ Cor ASTM (5)
+
+ | 
+
+ | 
+
+ 3,0
+
+ | 
+
+ 3,0
+
+ | 
+
+ | 
+
+ 14483
+
+ | 
+
+ D1500
+
+ D6045
+
+ | 
+
+ | 
+
+ Teor de biodiesel
+
+ | 
+
+ % volume
+
+ | 
+
+ (6)
+
+ | 
+
+ (7)
+
+ | 
+
+ 15568
+
+ | 
+
+ D7371
+
+ EN 14078 (8)
+
+ | 
+
+ | 
+
+ Massa Espec�fica a 20�C
+
+ | 
+
+ kg/m�3
+
+ | 
+
+ 815,0 a 850,0
+
+ | 
+
+ 815,0 a 865,0
+
+ | 
+
+ (9)
+
+ | 
+
+ 7148
+
+ 14065
+
+ | 
+
+ D1298
+
+ D4052
+
+ | 
+
+ | 
+
+ Enxofre total, m�x.
+
+ | 
+
+ mg/kg
+
+ | 
+
+ 10
+
+ | 
+
+ 500
+
+ | 
+
+ 10
+
+ | 
+
+ 500
+
+ | 
+
+ 14533 (10)
+
+ | 
+
+ D2622
+
+ D5453 (11)
+
+ D7220
+
+ D7212 (10)
+
+ D4294 (12)
+
+ D7039
+
+ | 
+
+ | 
+
+ Ponto de fulgor, m�n.
+
+ | 
+
+ �C
+
+ | 
+
+ 38,0
+
+ | 
+
+ 7974
+
+ 14598
+
+ | 
+
+ D56
+
+ D93
+
+ D3828
+
+ D7094
+
+ | 
+
+ | 
+
+ Viscosidade a 40�C
+
+ | 
+
+ mm�/s
+
+ | 
+
+ 2,0 a 4,5
+
+ | 
+
+ 10441
+
+ | 
+
+ D445 (13)
+
+ D7042
+
+ D7279
+
+ D7945
+
+ | 
+
+ | 
+
+ Destila��o
+
+ | 
+
+ | 
+
+ 85% vol., recuperados, m�x.
+
+ | 
+
+ �C
+
+ | 
+
+ | 
+
+ 360,0
+
+ | 
+
+ | 
+
+ 370,0
+
+ | 
+
+ 9619
+
+ | 
+
+ D86
+
+ D7345 (14)
+
+ | 
+
+ | 
+
+ 95% vol., recuperados, m�x.
+
+ | 
+
+ � | 
+
+ 370,0
+
+ | 
+
+ | 
+
+ 370,0
+
+ | 
+
+ | 
+
+ � | 
+
+ � | 
+
+ | 
+
+ Ponto de entupimento de filtro a frio, m�x.
+
+ | 
+
+ �C
+
+ | 
+
+ (15)
+
+ | 
+
+ 14747
+
+ | 
+
+ D6371
+
+ EN 116
+
+ | 
+
+ | 
+
+ Estabilidade � oxida��o, m�x.
+
+ | 
+
+ mg/100mL
+
+ | 
+
+ 2,5
+
+ | 
+
+ | 
+
+ | 
+
+ D2274
+
+ D5304
+
+ | 
+
+ | 
+
+ N�mero de cetano, m�n. (16) (17)
+
+ | 
+
+ | 
+
+ 48
+
+ | 
+
+ 42
+
+ | 
+
+ 48
+
+ | 
+
+ 42
+
+ | 
+
+ | 
+
+ D613 (18)
+
+ D6890 (19)
+
+ D7668 (19)
+
+ D8183 (19)
+
+ EN 5165
+
+ EN 15195
+
+ EN 16715
+
+ EN 17155
+
+ | 
+
+ | 
+
+ Res�duo de carbono Ramsbottom no res�duo dos 10% finais da destila��o, m�x.
+
+ | 
+
+ % massa
+
+ | 
+
+ 0,25
+
+ | 
+
+ 14318
+
+ | 
+
+ D524
+
+ | 
+
+ | 
+
+ Cinzas, m�x.
+
+ | 
+
+ % massa
+
+ | 
+
+ 0,010
+
+ | 
+
+ 9842
+
+ | 
+
+ D482
+
+ | 
+
+ | 
+
+ Corrosividade ao cobre, 3h a 50 �C, m�x.
+
+ | 
+
+ | 
+
+ 1
+
+ | 
+
+ 14359
+
+ | 
+
+ D130
+
+ | 
+
+ | 
+
+ �ndice de acidez, m�x.
+
+ | 
+
+ mgKOH/g
+
+ | 
+
+ 0,25
+
+ | 
+
+ Anotar
+
+ | 
+
+ 0,30
+
+ | 
+
+ Anotar
+
+ | 
+
+ 14248
+
+ | 
+
+ D674
+
+ D974 (20)
+
+ | 
+
+ | 
+
+ Teor de �gua, m�x.
+
+ | 
+
+ mg/kg
+
+ | 
+
+ 200
+
+ | 
+
+ 250
+
+ | 
+
+ | 
+
+ D6304
+
+ EN ISO12937
+
+ | 
+
+ | 
+
+ Contamina��o Total, m�x.
+
+ | 
+
+ mg/kg
+
+ | 
+
+ 24
+
+ | 
+
+ | 
+
+ EN 12662
+
+ | 
+
+ | 
+
+ Hidrocarbonetos polic�clicos arom�ticos, m�x.
+
+ | 
+
+ % massa
+
+ | 
+
+ 8,0
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ D5186
+
+ D6591
+
+ EN 12916
+
+ | 
+
+ | 
+
+ Lubricidade, m�x. (21)
+
+ | 
+
+ μm
+
+ | 
+
+ 460
+
+ | 
+
+ | 
+
+ ISO 12156-1
+
+ D6079 (22)
+
+ D7688
+
+ | 
+
+ | 
+
+ Condutividade el�trica, m�n. (23)
+
+ | 
+
+ pS/m
+
+ | 
+
+ 25
+
+ | 
+
+ | 
+
+ D2624
+
+ D4308
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ Tabela 2 - Ponto de Entupimento de Filtro a Frio.
+
+ UNIDADES DA FEDERA��O
+
+ | 
+
+ LIMITE M�XIMO, �C
+
+ | 
+
+ � | 
+
+ JAN
+
+ | 
+
+ FEV
+
+ | 
+
+ MAR
+
+ | 
+
+ ABR
+
+ | 
+
+ MAI
+
+ | 
+
+ JUN
+
+ | 
+
+ JUL
+
+ | 
+
+ AGO
+
+ | 
+
+ SET
+
+ | 
+
+ OUT
+
+ | 
+
+ NOV
+
+ | 
+
+ DEZ
+
+ | 
+
+ GO - DF - MT - ES - RJ
+
+ | 
+
+ 12
+
+ | 
+
+ 12
+
+ | 
+
+ 12
+
+ | 
+
+ 10
+
+ | 
+
+ 5
+
+ | 
+
+ 5
+
+ | 
+
+ 5
+
+ | 
+
+ 8
+
+ | 
+
+ 8
+
+ | 
+
+ 10
+
+ | 
+
+ 12
+
+ | 
+
+ 12
+
+ | 
+
+ SP - MG - MS
+
+ | 
+
+ 12
+
+ | 
+
+ 12
+
+ | 
+
+ 12
+
+ | 
+
+ 7
+
+ | 
+
+ 3
+
+ | 
+
+ 3
+
+ | 
+
+ 3
+
+ | 
+
+ 3
+
+ | 
+
+ 5
+
+ | 
+
+ 9
+
+ | 
+
+ 9
+
+ | 
+
+ 12
+
+ | 
+
+ Sul
+
+ | 
+
+ 10
+
+ | 
+
+ 10
+
+ | 
+
+ 7
+
+ | 
+
+ 7
+
+ | 
+
+ 0
+
+ | 
+
+ -1
+
+ | 
+
+ -2
+
+ | 
+
+ -1
+
+ | 
+
+ 0
+
+ | 
+
+ 7
+
+ | 
+
+ 7
+
+ | 
+
+ 10
+
+ | 
+
+ Norte
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ Nordeste
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 16
+
+ | 
+
+ 16
+
+ | 
+
+ 16
+
+ | 
+
+ 16
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ 19
+
+ | 
+
+ Tabela 3 - Especifica��o do corante vermelho para o �leo diesel S500.
+
+ CARACTER�STICA
+
+ | 
+
+ ESPECIFICA��O
+
+ | 
+
+ M�TODO
+
+ | 
+
+ Aspecto
+
+ | 
+
+ L�quido
+
+ | 
+
+ Visual
+
+ | 
+
+ Color Index
+
+ | 
+
+ Solvente Red
+
+ | 
+
+ | 
+
+ Cor
+
+ | 
+
+ Vermelho intenso
+
+ | 
+
+ Visual
+
+ | 
+
+ Massa espec�fica a 20�C, kg/m�
+
+ | 
+
+ 990 a 1020
+
+ | 
+
+ Picn�metro
+
+ | 
+
+ Absorb�ncia, 520 a 540nm
+
+ | 
+
+ 0,6 - 0,7
+
+ | 
+
+ (24)
+
+ | 
+
+ Tabela 4 - Especifica��es do �leo diesel A e B vigentes at� o dia 28 de outubro de 2024, observado o disposto no � 1� do art. 37.
+
+ CARACTER�STICA
+
+ | 
+
+ UNIDADE
+
+ | 
+
+ LIMITE
+
+ | 
+
+ M�TODO
+
+ | 
+
+ � | 
+
+ � | 
+
+ A
+
+ | 
+
+ B
+
+ | 
+
+ ABNT NBR
+
+ | 
+
+ ASTM/EN
+
+ | 
+
+ � | 
+
+ � | 
+
+ S10
+
+ | 
+
+ S500
+
+ | 
+
+ S10
+
+ | 
+
+ S500
+
+ | 
+
+ � | 
+
+ � | 
+
+ Estabilidade � oxida��o, m�x.
+
+ | 
+
+ mg/100mL
+
+ | 
+
+ 2,5
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ | 
+
+ D2274
+
+ D5304
+
+ | 
+
+ �ndice de acidez, m�x.
+
+ | 
+
+ mgKOH/g
+
+ | 
+
+ Anotar
+
+ | 
+
+ | 
+
+ Anotar
+
+ | 
+
+ | 
+
+ 14248
+
+ | 
+
+ D664
+
+ D974 (21)
+
+ | 
+
+ Contamina��o total, m�x. (25)
+
+ | 
+
+ mg/kg
+
+ | 
+
+ 24
+
+ | 
+
+ | 
+
+ 24
+
+ | 
+
+ | 
+
+ | 
+
+ EN 12662
+
+ | 
+
+ Teor de �gua, m�x.
+
+ | 
+
+ mg/kg
+
+ | 
+
+ 200
+
+ | 
+
+ 500
+
+ | 
+
+ 250
+
+ | 
+
+ 500
+
+ | 
+
+ | 
+
+ D6304
+
+ EN ISO12937
+
+ | 
+
+ �gua e sedimentos, m�x. (25)
+
+ | 
+
+ % volume
+
+ | 
+
+ | 
+
+ 0,05
+
+ | 
+
+ | 
+
+ 0,05
+
+ | 
+
+ | 
+
+ D2709
+
+ | 
+
+ Notas:
+
+ (1) Os m�todos listados referem �s normas da Associa��o Brasileira de Normas T�cnicas (ABNT), da ASTM International (ASTM), do Comit� Europ�en de Normalisation (CEN), e da International Organization for Standardization (ISO).
+
+ (2) O �leo diesel C se aplica ao diesel com teor de enxofre, m�ximo, de 10 mg/kg.
+
+ (3) Incolor a amarelada, para os �leos diesel A e C sem corante, podendo apresentar-se ligeiramente alterada para as tonalidades marrom e alaranjada para o �leo diesel B S10, devido � colora��o do biodiesel.
+
+ (4) Para fins de emiss�o do certificado da qualidade do �leo diesel A S500, considerar a cor do produto sem adi��o de corante.
+
+ (5) Limite requerido antes da adi��o do corante.
+
+ (6) Deve ser medido quando houver d�vida quanto � ocorr�ncia de contamina��o, considerando-se o limite m�ximo de 0,5% em volume.
+
+ (7) O limite refere-se ao teor de biodiesel estabelecido pela legisla��o vigente.
+
+ (8) Em caso de disputa, a norma EN 14078 deve ser aplicada para confirma��o do teor de biodiesel.
+
+ (9) A faixa dos limites de especifica��o da massa espec�fica (ME a 20�C) do �leo diesel B est� dispon�vel na p�gina da internet da ANP (https://www.gov.br/anp/pt-br), calculada a partir das seguintes equa��es:
+
+ ME�M�N�a 20�C = (ME�m�n(biodiesel)�x t�biodiesel�) + (ME�m�n(diesel A)�x t�diesel A�)
+
+ ME�M�X�a 20�C = (ME�m�x(biodiesel)�x t�biodiesel�) + (ME�m�x(diesel A)�x t�diesel A�)
+
+ onde:
+
+ ME�m�n(biodiesel)�- massa espec�fica a 20�C do biodiesel, do limite m�nimo, constante da Resolu��o ANP n� 920, de 2023;
+
+ ME�m�n(diesel A)�- massa espec�fica a 20�C do diesel A ou C, do limite m�nimo, constante da Tabela 1;
+
+ ME�m�x(biodiesel)�- massa espec�fica a 20�C do biodiesel, do limite m�ximo, constante da Resolu��o ANP n� 920, de 2023;
+
+ ME�m�x(diesel A)�- massa espec�fica a 20�C do diesel A ou C, do limite m�ximo, constante da Tabela 1;
+
+ t�biodiesel�- teor de biodiesel, constante da Tabela 1, para composi��o do �leo diesel B; e
+
+ t�diesel A�- teor de �leo diesel A ou C para composi��o do �leo diesel B.
+
+ (10) Aplic�vel apenas para os �leos diesel A S10 e C S10.
+
+ (11) Em caso de disputa, a norma ASTM D5453 dever� ser aplicada para confirma��o do resultado do teor de enxofre.
+
+ (12) Aplic�vel apenas para o �leo diesel A S500.
+
+ (13) Em caso de disputa, a norma ASTM D445 dever� ser aplicada para confirma��o do resultado da viscosidade cinem�tica.
+
+ (14) Os resultados obtidos pela norma ASTM D7345 devem ser convertidos para valores equivalentes � ASTM D86, de acordo com as regras de convers�o estabelecidas na norma.
+
+ (15) Limites conforme Tabela 2.
+
+ (16) Para o �leo diesel A, fica permitida a determina��o do �ndice de cetano calculado pelo m�todo ASTM D4737, alternativamente ao n�mero de cetano, desde que o produto n�o contenha aditivo melhorador de cetano e o resultado seja m�nimo de 45.
+
+ (17) Quando for utilizado aditivo melhorador de cetano, deve ser informado no certificado da qualidade.
+
+ (18) Em caso de disputa, a norma ASTM D613 dever� ser aplicada para confirma��o do resultado do n�mero de cetano.
+
+ (19) Os resultados de n�mero de cetano derivado (DCN, sigla em ingl�s), reportado pelas normas ASTM D6890 e D7668, e de n�mero de cetano indicado (ICN, sigla em ingl�s), reportado pela norma ASTM D8183, devem ser considerados como resultados de n�mero de cetano.
+
+ (20) Em caso de disputa, a norma ASTM D974 dever� ser aplicada para confirma��o do resultado do �ndice de acidez.
+
+ (21) Observar o disposto no art. 18.
+
+ (22) Em caso de disputa, a norma ASTM D6079 dever� ser aplicada para confirma��o do resultado da lubricidade.
+
+ (23) A condutividade el�trica dever� ser determinada em amostra composta constitu�da da mistura de aditivo antiest�tico, quando couber, e do produto a ser comercializado, �leo diesel A S10, �leo diesel C S10, �leo diesel A S500 ou �leo diesel B (S10 e S500), sendo os �leos diesel A S500 e B S500 adicionados de corante.
+
+ (24) A Absorb�ncia deve ser reportada com varredura espectral completa em toda faixa especificada (520nm a 540nm), sendo a m�dia das absorb�ncias obtidas nas leituras de duas solu��es volum�tricas de 20mg/L do corante em tolueno P.A (solu��o padr�o), medidas na mesma temperatura e em c�lula de caminho �tico de 1cm.
+
+ (25) Aplic�vel na importa��o, antes da libera��o do produto para comercializa��o.
+
+ RODOLFO HENRIQUE DE SABOIA
+
+ Diretor-Geral
+
+ Republicada, em parte, por ter sa�do no DOU de 2-5-2024, Se��o 1, p�gs. 82 a 85, com incorre��es no original.
+
+-->
+
+ P�gina Inicial
+
+ Navegar pelas Normas
+
+ Buscar
+
+ Fale Conosco
+
+ Pol�tica de Privacidade
+
+ Diret�rio Brasil - Consulte Empresas e S�cios
+
+ Seu portal de normas e legisla��o brasileira
+www.normasbrasil.com.br
