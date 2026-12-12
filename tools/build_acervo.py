@@ -16,6 +16,9 @@ Uso (no Actions): python -I tools/build_acervo.py --catalog catalog.json --work 
 import argparse
 import concurrent.futures as cf
 import hashlib
+import shutil
+import threading
+import zipfile
 import html as html_lib
 import json
 import os
@@ -29,6 +32,7 @@ import urllib.parse
 import urllib.request
 
 TAG = 'acervo'
+REPO = os.environ.get('GITHUB_REPOSITORY', 'matheus1906-hash/DiagScanTools-acervo')
 PACK_LIMIT = 1_900_000_000          # limite de anexo do GitHub é 2 GiB
 MAX_FILE = 600 * 1024 * 1024        # mesmo limite do app
 MAGIC = {
@@ -87,6 +91,10 @@ def _open(url):
 def download(fid, ext, dest):
     urls = [f'https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t',
             f'https://drive.google.com/uc?export=download&id={fid}']
+    if ext not in MAGIC:                # sem extensão conhecida: pode ser documento do Google (Docs/Slides/Sheets) -> exporta em PDF
+        urls += [f'https://docs.google.com/document/d/{fid}/export?format=pdf',
+                 f'https://docs.google.com/presentation/d/{fid}/export/pdf',
+                 f'https://docs.google.com/spreadsheets/d/{fid}/export?format=pdf']
     why = 'página HTML'
     try:
         for url in urls:
@@ -124,28 +132,147 @@ def download(fid, ext, dest):
         if e.code == 404:
             raise Quota('arquivo removido do Drive (404)')
         raise
-    with open(dest, 'rb') as f:
-        if not magic_ok(ext, f.read(2048)):
-            raise ValueError('conteúdo não confere com a extensão')
-    return n, h.hexdigest()
+    return n
+
+
+def from_pack(entry, dest):
+    """Lê um arquivo que já está no acervo (para converter formatos que o app não abre)."""
+    url = f'https://github.com/{REPO}/releases/download/{TAG}/{entry["p"]}'
+    rng = f'bytes={entry["o"]}-{entry["o"] + entry["n"] - 1}'
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Range': rng})
+    with urllib.request.urlopen(req, timeout=300) as r, open(dest, 'wb') as f:
+        if r.status != 206:
+            raise ValueError(f'pacote não aceitou leitura por trecho (HTTP {r.status})')
+        while chunk := r.read(1 << 20):
+            f.write(chunk)
+    if hashlib.sha256(dest.read_bytes()).hexdigest() != entry['h']:
+        raise ValueError('arquivo do pacote não confere com o SHA-256')
+    return entry['n']
+
+
+# ---------- Conversor: descobre o tipo real e converte para PDF o que o app não abre ----------
+
+OPENS = {'.pdf', '.jpg', '.png', '.docx', '.pptx', '.xlsx', '.odt'}   # o app abre esses direto
+_conv_lock = threading.Lock()
+
+
+def sniff(path):
+    """Tipo real pelo conteúdo (não pelo nome)."""
+    with open(path, 'rb') as f:
+        head = f.read(8192)
+    if head.startswith(b'\xff\xd8\xff'):
+        return '.jpg'
+    if head.startswith(b'\x89PNG'):
+        return '.png'
+    if head.startswith(b'PK\x03\x04'):
+        try:
+            with zipfile.ZipFile(path) as z:
+                names = z.namelist()
+                if 'mimetype' in names:
+                    mt = z.read('mimetype').decode('ascii', 'replace')
+                    return {'application/vnd.oasis.opendocument.text': '.odt',
+                            'application/vnd.oasis.opendocument.presentation': '.odp',
+                            'application/vnd.oasis.opendocument.spreadsheet': '.ods'}.get(mt, '.zip')
+        except zipfile.BadZipFile:
+            return None
+        for pre, e in (('word/', '.docx'), ('ppt/', '.pptx'), ('xl/', '.xlsx')):
+            if any(n.startswith(pre) for n in names):
+                return e
+        return '.zip'
+    if 0 <= head.find(b'%PDF') < 1024:
+        return '.pdf'
+    if head.startswith(b'\xd0\xcf\x11\xe0'):        # Office antigo: descobre qual pelo nome do fluxo interno
+        data = pathlib.Path(path).read_bytes()[:2_000_000]
+        for marca, e in (('WordDocument', '.doc'), ('PowerPoint Document', '.ppt'), ('Workbook', '.xls'), ('Book', '.xls')):
+            if marca.encode('utf-16-le') in data:
+                return e
+        return '.doc'
+    if head.startswith(b'{\\rtf'):
+        return '.rtf'
+    if head[:4] in (b'II*\x00', b'MM\x00*'):
+        return '.tif'
+    if head.startswith(b'GIF8'):
+        return '.gif'
+    if head.startswith(b'BM'):
+        return '.bmp'
+    if head.startswith(b'RIFF') and head[8:12] == b'WEBP':
+        return '.webp'
+    return None
+
+
+def to_pdf(src, real_ext, work):
+    """Converte com o LibreOffice (instalado só quando precisa). O conteúdo não muda, só o formato."""
+    with _conv_lock:
+        if not shutil.which('soffice'):
+            print('instalando LibreOffice para converter…', flush=True)
+            subprocess.run('sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends '
+                           'libreoffice-writer libreoffice-impress libreoffice-calc libreoffice-draw >/dev/null',
+                           shell=True, check=True)
+        out = work / ('conv-' + src.stem)
+        out.mkdir(exist_ok=True)
+        named = out / ('original' + real_ext)       # extensão certa para o LibreOffice escolher o filtro
+        shutil.copyfile(src, named)
+        subprocess.run(['soffice', '--headless', '--norestore', '--convert-to', 'pdf', '--outdir', str(out), str(named)],
+                       check=True, capture_output=True, timeout=600)
+        pdf = out / 'original.pdf'
+        if not pdf.exists() or sniff(pdf) != '.pdf':
+            raise ValueError(f'conversão de {real_ext} para PDF falhou')
+        final = src.with_suffix('.conv.pdf')
+        shutil.move(pdf, final)
+        shutil.rmtree(out, ignore_errors=True)
+        return final
+
+
+def finalize(dest, declared, work, depth=0):
+    """Devolve (arquivo, extensão final, extensão original se convertido)."""
+    real = sniff(dest)
+    if real is None:
+        raise ValueError('conteúdo não reconhecido (não é documento)')
+    if real == '.zip' and depth < 2:                # zip com um único documento dentro: usa o documento
+        with zipfile.ZipFile(dest) as z:
+            membros = [i for i in z.infolist() if not i.is_dir() and i.file_size <= MAX_FILE]
+            if len(membros) != 1:
+                raise ValueError(f'zip com {len(membros)} arquivos (não é um documento só)')
+            inner = dest.with_suffix('.inner')
+            with z.open(membros[0]) as zf, open(inner, 'wb') as f:
+                shutil.copyfileobj(zf, f)
+        dest.unlink()
+        return finalize(inner, os.path.splitext(membros[0].filename)[1].lower(), work, depth + 1)
+    if real in OPENS:
+        return dest, real, (None if real == declared else declared or 'sem extensão')
+    pdf = to_pdf(dest, real, work)
+    dest.unlink()
+    return pdf, '.pdf', real
 
 
 def fetch(item, work):
-    fid, ext = item
-    dest = work / f'{fid}{ext}'
+    fid, ext, entry = item
+    dest = work / f'{fid}.raw'
     last = None
     for attempt in range(4):
         try:
-            n, sha = download(fid, ext, dest)
-            return fid, ext, dest, n, sha, None
+            if entry:
+                from_pack(entry, dest)
+            else:
+                download(fid, ext, dest)
+            final, fext, conv = finalize(dest, ext, work)
+            h, n = hashlib.sha256(), 0
+            with open(final, 'rb') as f:
+                while chunk := f.read(1 << 20):
+                    h.update(chunk)
+                    n += len(chunk)
+            return fid, fext, final, n, h.hexdigest(), conv, None
         except Quota as e:
             last = f'cota: {e}'
             break                       # cota não melhora em segundos; fica para a próxima execução
+        except ValueError as e:         # conteúdo: tentar de novo não muda
+            last = str(e)
+            break
         except Exception as e:          # rede instável: tenta de novo
             last = str(e)
             time.sleep(3 * (attempt + 1))
     dest.unlink(missing_ok=True)
-    return fid, ext, None, 0, None, last
+    return fid, ext, None, 0, None, None, last
 
 
 def ensure_release():
@@ -185,10 +312,14 @@ def main():
     man = load_manifest(work)
     seen, todo = set(man['files']), []
     for fid, name, *_ in cat['items']:
-        ext = os.path.splitext(name.strip())[1].lower()
-        if ext in MAGIC and fid not in seen:
+        ext = os.path.splitext(name.strip().rstrip("'\" "))[1].lower()   # qualquer extensão: o conversor vê o tipo real
+        if fid not in seen:
             seen.add(fid)
-            todo.append((fid, ext))
+            todo.append((fid, ext, None))
+    # Formatos antigos do Office que o app não abre: converte para PDF (o original continua no pacote antigo).
+    for fid, f in list(man['files'].items()):
+        if f.get('e') in ('.doc', '.ppt', '.xls') and 'c' not in f:
+            todo.append((fid, f['e'], f))
     if a.limit:
         todo = todo[:a.limit]
     print(f'{len(man["files"])} já no acervo, {len(todo)} para copiar', flush=True)
@@ -220,7 +351,7 @@ def main():
         pack_path, pack_f, pack_h, pack_n, pending = None, None, None, 0, {}
 
     with cf.ThreadPoolExecutor(a.jobs) as ex:
-        for fid, ext, dest, n, sha, err in ex.map(lambda it: fetch(it, work), todo):
+        for fid, ext, dest, n, sha, conv, err in ex.map(lambda it: fetch(it, work), todo):
             if err:
                 fail += 1
                 man['failed'][fid] = err
@@ -237,6 +368,9 @@ def main():
                     pack_f.write(chunk)
                     pack_h.update(chunk)
             pending[fid] = {'p': pack_path.name, 'o': pack_n, 'n': n, 'h': sha, 'e': ext}
+            if conv:
+                pending[fid]['c'] = conv        # tipo original (convertido para PDF ou extensão do nome corrigida)
+                print(f'  convertido {fid}: {conv} -> {ext}', flush=True)
             pack_n += n
             dest.unlink()
             ok += 1
