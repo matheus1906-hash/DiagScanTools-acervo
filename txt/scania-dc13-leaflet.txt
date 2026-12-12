@@ -1,0 +1,143 @@
+Scania HEAVY INDUSTRY SOLUTIONS
+
+
+
+13-litre engine
+
+
+
+
+Engine description
+DC13, 540 kW (734 hp)
+
+
+For Power Solutions, outstanding performance and high uptime are at the core           Standard equipment
+of our business, and still we never compromise with fuel consumption. Scania’s          • Scania Engine Management System, EMS
+engines are compact and easy to install and maintain. Thanks to integrated              • Extra high pressure fuel injection system, XPI
+production with industry-leading quality standards, we can supply both engines          • Turbocharger
+and parts with short lead times. Each engine provides leading fuel economy and          • Engine-mounted fuel filter
+exceptional torque rating already at low revs. This makes it suitable for support       • Oil filter, full flow
+and operational land vehicles, while delivering lean customer operational and           • Oil cooler, integrated in cylinder block
+sustainment life cycle costs. By utilizing cutting-edge technology as well as proven    • 2-pole starter motor, 7 kW (EMS-controlled)
+technologies as a basis for development, our engineers continue to break new            • Belt transmission prepared for alternators up to 600 A
+ground.                                                                                 • CAN bus communication
+These are some key features of our engines:                                             • Cast iron ﬂywheel housing, SAE 1 ﬂange
+• Modular design and support solutions, resulting in maximized uptime                   • Open crankcase ventilation
+• Global network and support                                                            • Air compressor, 700 CC
+• High power-to-weight ratio                                                            • Flame start system in intake manifold
+• Outstanding fuel efﬁciency
+• Compact dimensions                                                                   Optional equipment
+• Full service support of spare parts, documentation, training, repair and              • 2 x hydraulic pump
+  maintenance services                                                                  • Compression release brake
+• 100% designed and built in-house – uncompromising reliability                         • Side-mounted power take-off
+Scania can support with engine adaptations, as well as fitted or loose accessories,     • Front-mounted power take-off
+to suit a variety of installations. With more than 1,800 service workshops all over     • Exhaust connections
+the world, the availability of professional services, assistance and advice leaves      • Flywheels for different types of applications
+nothing to be desired. A great share of our authorized workshops are ready and          • External thermostat
+accessible 365 days a year, ensuring high uptime. Scania supports the engine            • Pre-filter with water separator and heater,
+during its full life cycle in all heavy industry perspectives.                             for separate mounting
+Engine description                                                            Power charts
+                                                                                                        600
+                                                                                                  kW
+No of cylinders                6 in-line
+                                                                                                        550
+
+Working principle              4-stroke
+                                                                                                        500
+
+Firing order                   1-5-3-6-2-4                                                              450
+
+Displacement                   12.7 litres                                                              400
+
+
+Bore x stroke                  130 x 160 mm                                   Power                     350
+
+
+Compression ratio              19:1                                                                     300
+
+
+Weight (dry)                   1,100 kg                                                                 250
+                                                                                                                                                         Maximum mode, 540 kW
+
+                                                                                                                                                         NOx optimised mode, 473 kW
+Charging method                Turbocharged, aftercooled                                                200
+
+
+Starting method                Electric                                                                 150
+
+
+Electrical system              2-pole, 24 V DC                                                          100
+                                                                                                           700   800   900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000 2100 2200
+
+Control method                 CAN bus, Scania EMS                                                                                                                                      rpm
+
+
+Injection system               Extra high pressure fuel injection, XPI
+                                                                                                 Nm    3400
+
+Max torque                     3,175 Nm at 1,200 rpm                                                   3200
+
+
+Rated power                    540 kW/473 kW                                                           3000
+
+                                                                                                       2800
+Rated speed                    2,100 rpm                                      Torque                   2600
+
+Contin. operational angles     Pitch ±60%; roll ±30%                                                   2400
+
+
+Direction of rotation          Counter clockwise                                                       2200
+
+                                                                                                       2000                                    Maximum mode, 540 kW
+Cold start                     -19°C without preheating system                                                                                 NOx optimised mode, 473 kW
+                                                                                                       1800
+
+Oil cooler                     Integrated in engine cooling system                                     1600
+                                                                                                           700   800   900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000 2100 2200
+
+Oil capacity                   40-45 dm3                                                                                                                                                rpm
+
+
+
+Standard fuels                 EN590
+                                                                                              g/kWh    240
+
+Alternative fuels              F-34 (JP-8), F-44 (JP-5), F-54, F-63,                                   230
+                                                                                                                                Maximum mode, 540 kW
+
+                               F-75, F-35 with corresponding additives*                                220                      NOx optimised mode, 473 kW
+                                                                              Fuel                     210
+Lubrication oil standards      Scania LDF3, ACEA E4/E5/E7*
+                                                                              consumption              200
+
+*Other types of fuel or oil should be checked for compliance. Additional                               190
+
+information is available on request.                                                                   180
+
+                                                                                                       170
+                                                                                                          700   800   900 1000 1100 1200 1300 1400 1500 1600 1700 1800 1900 2000 2100 2200
+                                                                                                                                                                                      rpm
+
+
+
+
+Test conditions. Air temperature 25�C. Barometric pressure 100 kPa (750 mmHg). Humidity 50%. Diesel fuel according to EN590.
+Power test code ISO 3046. Power and fuel values ±3%.
+
+
+
+
+Dimensions                                                                       A                                                                           C
+
+
+A Overall length                          1,370
+B Height                                  1,070
+C Width                                   880
+All dimensions indicated in mm.
+                                                                                                                           B
+
+
+
+
+Edition 03                                                                                                                This specification may be revised without notice.
+

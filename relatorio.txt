@@ -1,0 +1,42 @@
+ok ibama-cartilha-arla32 21233 bytes de texto
+ok cetesb-l9025-arla32 0 bytes de texto
+ok conama-490-2018-p8 34559 bytes de texto
+ok conama-403-2008-p7 6072 bytes de texto
+ok anp-968-2024-diesel 11431 bytes de texto
+ok icct-p7-briefing 65193 bytes de texto
+ok icct-p8-update 32340 bytes de texto
+ok scania-can-interface 198090 bytes de texto
+ok dieselnet-br-hd 6151 bytes de texto
+ok scania-super-pt 16308 bytes de texto
+ok scania-super-powertrain-iaa22 15753 bytes de texto
+ok scania-super-powertrain-bauma25 24689 bytes de texto
+ok scania-super-13l-engine 10955 bytes de texto
+ok scania-super-au 19288 bytes de texto
+ok scania-opticruise-g25-g33-au 13343 bytes de texto
+FALHOU scania-opticruise-g25-g33-g38 https://publish-prod.www.aem-cloud.scania.com/content/dam/www/market/master/pdf/trucks/features/opticruise-gearbox-g25-g33-g38.pdf
+ok scania-future-is-super 24705 bytes de texto
+ok scania-v8-pt 16542 bytes de texto
+ok scania-v8-bauma25 18530 bytes de texto
+ok scania-br-powertrain-2019 31014 bytes de texto
+ok scania-br-rodoviarios-2019 34732 bytes de texto
+ok scania-br-offroad-2019 33049 bytes de texto
+ok scania-br-urbano-2019 29640 bytes de texto
+ok scania-r-series-specs-uk 52634 bytes de texto
+ok scania-g-series-specs-sg 37962 bytes de texto
+ok scania-opticruise-page 28897 bytes de texto
+ok scania-super-page 74520 bytes de texto
+ok scania-dc13-leaflet 9406 bytes de texto
+ok scania-industrial-engines 37276 bytes de texto
+ok volvo-ar-fh540-6x4-bitren 10050 bytes de texto
+ok volvo-ar-fh-6x4-evolution 8320 bytes de texto
+ok volvo-ar-fh500-4x2 11918 bytes de texto
+ok mb-om471-perf-actros 362244 bytes de texto
+ok mb-om471-page 362244 bytes de texto
+ok mb-om471-novo-2023 348785 bytes de texto
+ok mb-arocs-perf 362244 bytes de texto
+ok iveco-sway-au 28355 bytes de texto
+ok iveco-sway-es 36467 bytes de texto
+ok daf-xf-brochure-my2020 70356 bytes de texto
+FALHOU daf-xfc-530-ft https://daf.com/en/demo-vehicles/xfc-530-ft
+ok daf-xf-driveline 6291 bytes de texto
+FALHOU scania-super-au-page https://scania.com/au/en/home/products/trucks/super.html
