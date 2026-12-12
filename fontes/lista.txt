@@ -38,3 +38,7 @@ mb-om471-novo-2023	https://roadstars.mercedes-benz-trucks.com/en_GB/magazine/202
 mb-arocs-perf	https://www.mercedes-benz-trucks.com/en_GB/models/arocs/technical-data/engine-performance-data.html
 iveco-sway-au	https://www.iveco.com/au/-/media/IVECOdotcom/Australia/Products/S-Way/IVECO-S-Way-Brochure.pdf?rev=-1
 iveco-sway-es	https://www.iveco.com/spain/-/media/IVECOdotcom/Spain/Products/MY24/Brochures/IVECO_S-WAY_ES.pdf?rev=-1
+daf-xf-brochure-my2020	https://www.daf.co.uk/-/media/files/document-library/brochures/modelrange-euro-6/xf-euro-6/daf-xf-brochure-my2020-hq-gb.pdf
+daf-xfc-530-ft	https://daf.com/en/demo-vehicles/xfc-530-ft
+daf-xf-driveline	https://drivers.daf.com/en/sitecore/content/daf-countries/home/trucks/daf-xf/daf-xf-driveline
+scania-super-au-page	https://scania.com/au/en/home/products/trucks/super.html
