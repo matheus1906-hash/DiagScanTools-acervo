@@ -1,0 +1,46 @@
+name: Fontes oficiais
+
+# Baixa as fontes oficiais listadas em fontes/lista.txt e extrai o texto (PDF e HTML),
+# para escrever as fichas técnicas do app só com informação oficial e citada.
+# Resultado vai para o branch "fontes" (pastas pdf/ e txt/).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['fontes/lista.txt']
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Baixar e extrair
+        run: |
+          set -u
+          mkdir -p out/pdf out/txt out/html
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+          grep -v '^#' fontes/lista.txt | while IFS=$'\t' read -r nome url; do
+            [ -z "${nome:-}" ] && continue
+            tmp="out/$nome.bin"
+            if ! curl -fsSL --retry 3 --max-time 120 -A "$ua" -o "$tmp" "$url"; then echo "FALHOU $nome $url" | tee -a out/relatorio.txt; continue; fi
+            if head -c 5 "$tmp" | grep -q '%PDF'; then
+              mv "$tmp" "out/pdf/$nome.pdf"; pdftotext -layout "out/pdf/$nome.pdf" "out/txt/$nome.txt"
+            else
+              mv "$tmp" "out/html/$nome.html"
+              python3 -I -c "import html,re,sys;s=open(sys.argv[1],encoding='utf8',errors='replace').read();s=re.sub(r'(?is)<(script|style|noscript)[^>]*>.*?</\1>','',s);s=re.sub(r'(?i)<br\s*/?>|</(p|div|tr|li|h[1-6]|table)>','\n',s);s=re.sub(r'(?i)</t[dh]>',' | ',s);s=re.sub(r'<[^>]+>','',s);s=html.unescape(s);s=re.sub(r'[ \t]+',' ',s);s=re.sub(r'\n\s*\n+','\n\n',s);open(sys.argv[2],'w',encoding='utf8').write(s.strip())" "out/html/$nome.html" "out/txt/$nome.txt"
+            fi
+            echo "ok $nome $(wc -c < out/txt/$nome.txt) bytes de texto" | tee -a out/relatorio.txt
+          done
+      - name: Publicar no branch fontes
+        run: |
+          cd out
+          git init -q -b fontes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Fontes oficiais baixadas em $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fontes

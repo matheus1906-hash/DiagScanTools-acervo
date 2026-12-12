@@ -1,0 +1,11 @@
+# Fontes oficiais para as fichas técnicas do Diag Scan Tools.
+# Formato: nome-do-arquivo<TAB>URL   (PDF ou página HTML)
+ibama-cartilha-arla32	https://www.gov.br/ibama/pt-br/assuntos/emissoes-e-residuos/emissoes/arquivos/cartilha-arla-32.pdf
+cetesb-l9025-arla32	https://cetesb.sp.gov.br/wp-content/uploads/2024/09/Norma-Tecnica-Cetesb-L9.025-Avaliacao-da-Qualidade-do-Agente-Redutor-Liquido-de-NOx-Automotivo-ARLA-32.pdf
+conama-490-2018-p8	https://www.legisweb.com.br/legislacao/?id=369514
+conama-403-2008-p7	https://www.legisweb.com.br/legislacao/?id=107618
+anp-968-2024-diesel	https://www.normasbrasil.com.br/norma/resolucao-968-2024_460796.html
+icct-p7-briefing	https://theicct.org/sites/default/files/Brazil%20P-7%20Briefing%20Paper%20revised_Final_PG.pdf
+icct-p8-update	https://theicct.org/wp-content/uploads/2021/06/P8_emission_Brazil_policyupdate_20190227.pdf
+scania-can-interface	https://www.scania.com/content/dam/scanianoe/market/au/products-and-services/engines/electrical-system/CAN-Interface_Issue-6-3.pdf
+dieselnet-br-hd	https://dieselnet.com/standards/br/hd.php
